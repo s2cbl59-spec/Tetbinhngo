@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tết Nguyên Đán 2026 - Bính Ngọ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --red-primary: #C81E1E;
+            --gold-primary: #FACC15;
+            --green-accent: #16A34A;
+            --bg-light: #FFF7ED;
+            --bg-dark: #7F1D1D;
+            --heading-color: #7C2D12;
+            --text-color: #374151;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+            background: var(--bg-light);
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        body.dark-mode {
+            --bg-light: #1a0f0f;
+            --text-color: #f5f5f5;
+            --heading-color: #FACC15;
+            background: var(--bg-dark);
+        }
+
+        /* Canvas for falling flowers */
+        #petalCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Countdown in Hero */
+        .countdown-hero {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 2rem auto 0;
+            max-width: 700px;
+            border: 1px solid rgba(250, 204, 21, 0.4);
+        }
+
+        .countdown-hero h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            margin-bottom: 0.6rem;
+            color: var(--gold-primary);
+        }
+
+        .countdown-hero p.date-info {
+            font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .timer {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: white;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(200, 30, 30, 0.1);
+            transition: var(--transition);
+        }
+
+        body.dark-mode header {
+            background: rgba(127, 29, 29, 0.95);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--red-primary);
+            font-weight: 700;
+        }
+
+        body.dark-mode .logo {
+            color: var(--gold-primary);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--heading-color);
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: var(--gold-primary);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--gold-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--red-primary) 0%, #FF6B6B 50%, var(--gold-primary) 100%);
+            position: relative;
+            padding: 2rem;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 1s ease;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+            color: white;
+            margin-bottom: 1.5rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--red-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--red-primary);
+        }
+
+        /* Các phần còn lại (section, card, form, footer, scroll-top, animations) giữ nguyên như code trước */
+
+        section {
+            padding: 5rem 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--heading-color);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--gold-primary);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Intro Grid */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .intro-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(200, 30, 30, 0.1);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .intro-card {
+            background: rgba(127, 29, 29, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .intro-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(200, 30, 30, 0.2);
+        }
+
+        .intro-card i {
+            font-size: 3rem;
+            color: var(--red-primary);
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .intro-card i {
+            color: var(--gold-primary);
+        }
+
+        .intro-card h3 {
+            font-size: 1.5rem;
+            color: var(--heading-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Customs Grid */
+        .customs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .custom-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        body.dark-mode .custom-card {
+            background: rgba(127, 29, 29, 0.3);
+        }
+
+        .custom-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(200, 30, 30, 0.3);
+        }
+
+        .custom-icon {
+            background: linear-gradient(135deg, var(--red-primary), var(--gold-primary));
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .custom-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .custom-content {
+            padding: 1.5rem;
+        }
+
+        .custom-content h3 {
+            color: var(--heading-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Wishes */
+        .wishes-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .wish-display {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(200, 30, 30, 0.15);
+            margin-bottom: 2rem;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .wish-display {
+            background: rgba(127, 29, 29, 0.3);
+        }
+
+        .wish-text {
+            font-size: 1.5rem;
+            color: var(--red-primary);
+            font-style: italic;
+            animation: fadeIn 0.5s ease;
+        }
+
+        body.dark-mode .wish-text {
+            color: var(--gold-primary);
+        }
+
+        /* Lì xì */
+        .game-container {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .lixi-envelope {
+            width: 200px;
+            height: 250px;
+            background: var(--red-primary);
+            margin: 2rem auto;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(200, 30, 30, 0.3);
+        }
+
+        .lixi-envelope:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .lixi-envelope::before {
+            content: '福';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: var(--gold-primary);
+            font-weight: bold;
+        }
+
+        .lixi-result {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            display: none;
+            animation: bounceIn 0.5s ease;
+        }
+
+        body.dark-mode .lixi-result {
+            background: rgba(127, 29, 29, 0.3);
+        }
+
+        .lixi-result.show {
+            display: block;
+        }
+
+        .money-amount {
+            font-size: 3rem;
+            color: var(--gold-primary);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        /* Form liên hệ */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .contact-form {
+            background: rgba(127, 29, 29, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--heading-color);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--red-primary);
+            color: white;
+            text-align: center;
+            padding: 3rem 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        body.dark-mode footer {
+            background: var(--bg-dark);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: var(--red-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.5);
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--gold-primary);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero {
+                padding: 1.5rem;
+            }
+
+            .countdown-hero {
+                padding: 1rem;
+                margin: 1.5rem auto 0;
+            }
+
+            .timer {
+                font-size: 1.6rem;
+                letter-spacing: 2px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            section {
+                padding: 4rem 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Canvas for falling petals -->
+    <canvas id="petalCanvas"></canvas>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-horse"></i>
+            <span>Tết 2026 - Bính Ngọ</span>
+        </div>
+        <nav>
+            <a href="#home">Trang chủ</a>
+            <a href="#intro">Ý nghĩa Tết</a>
+            <a href="#customs">Phong tục</a>
+            <a href="#wishes">Lời chúc</a>
+            <a href="#contact">Liên hệ</a>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section (với countdown ở giữa) -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Chúc Mừng Năm Mới 2026</h1>
+            <p class="subtitle">An khang – Thịnh vượng – Vạn sự như ý</p>
+
+            <!-- Countdown đặt ngay tại trang chủ (Hero) -->
+            <div class="countdown-hero">
+                <h4>ĐẾM NGƯỢC ĐẾN TẾT NGUYÊN ĐÁN 2026</h4>
+                <p class="date-info">Giao thừa: Thứ Hai, 16/02/2026 | Mùng 1 Tết: Thứ Ba, 17/02/2026</p>
+                <div class="timer" id="timer">Còn lại: -- ngày -- giờ -- phút -- giây</div>
+                <p style="margin-top:0.8rem; font-size:0.95rem; opacity:0.9;">
+                    Lịch nghỉ Tết dự kiến: 14/02/2026 → 22/02/2026 (9 ngày)
+                </p>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#customs" class="btn btn-primary">Xem phong tục</a>
+                <a href="#game" class="btn btn-secondary">Nhận lì xì</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section id="intro">
+        <h2 class="section-title">Nguồn Gốc Tết Nguyên Đán</h2>
+        <div class="intro-grid">
+            <div class="intro-card">
+                <i class="fas fa-drum"></i>
+                <h3>Truyền thống nghìn năm</h3>
+                <p>Tết Nguyên Đán là dịp lễ quan trọng nhất trong năm của người Việt, đánh dấu sự chuyển giao giữa năm cũ và năm mới.</p>
+            </div>
+            <div class="intro-card">
+                <i class="fas fa-fire"></i>
+                <h3>Thần thoại & Tín ngưỡng</h3>
+                <p>Từ truyền thuyết Táo Quân lên trời đến việc đón Ông Bà về đoàn tụ cùng gia đình trong ba ngày Tết.</p>
+            </div>
+            <div class="intro-card">
+                <i class="fas fa-cookie-bite"></i>
+                <h3>Bánh chưng văn hóa</h3>
+                <p>Bánh chưng xanh tượng trưng cho đất trời, lòng hiếu thảo của con cháu đối với tổ tiên và ông bà.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customs Section -->
+    <section id="customs">
+        <h2 class="section-title">Phong Tục Ngày Tết</h2>
+        <div class="customs-grid">
+            <div class="custom-card">
+                <div class="custom-icon"><i class="fas fa-broom"></i></div>
+                <div class="custom-content">
+                    <h3>Dọn nhà đón Tết</h3>
+                    <p>Quét dọn nhà cửa sạch sẽ để đón vận may, phú quý vào nhà trong năm mới.</p>
+                </div>
+            </div>
+            <div class="custom-card">
+                <div class="custom-icon"><i class="fas fa-gift"></i></div>
+                <div class="custom-content">
+                    <h3>Gói bánh chưng</h3>
+                    <p>Cả nhà cùng nhau gói bánh chưng, bánh tét trong không khí đoàn viên ấm áp.</p>
+                </div>
+            </div>
+            <div class="custom-card">
+                <div class="custom-icon"><i class="fas fa-hands-praying"></i></div>
+                <div class="custom-content">
+                    <h3>Chúc Tết người lớn</h3>
+                    <p>Đi chúc Tết ông bà, cha mẹ, người thân để bày tỏ lòng kính trọng và tri ân.</p>
+                </div>
+            </div>
+            <div class="custom-card">
+                <div class="custom-icon"><i class="fas fa-envelope"></i></div>
+                <div class="custom-content">
+                    <h3>Mừng tuổi lì xì</h3>
+                    <p>Người lớn tuổi trao lì xì cho t
